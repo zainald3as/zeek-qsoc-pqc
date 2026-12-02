@@ -91,6 +91,16 @@ event ssl_established(c: connection)
 event connection_state_remove(c: connection)
     {
     mark(c);
+    # QUIC / HTTP/3: only the Initial packets (ClientHello, ServerHello) can be decrypted by a
+    # passive sensor, so Zeek never sees the handshake finish (established = F) and the
+    # ssl_established check above never runs. Decide from the ServerHello's chosen group instead.
+    if ( c$uid !in offered_pqc || ! c?$ssl || c$ssl$established || ! c$ssl?$curve )
+        return;
+    if ( get_port_transport_proto(c$id$resp_p) != udp || /MLKEM/ in c$ssl$curve || ! expected_pqc(c) )
+        return;
+    NOTICE([$note=PQC_Downgrade, $conn=c,
+            $msg=fmt("QUIC client offered post-quantum key exchange but the server selected %s", c$ssl$curve),
+            $sub=fmt("%s:%s", c$id$resp_h, c$id$resp_p)]);
     }
 
 # ---------------------------------------------------------------- SSH

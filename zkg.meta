@@ -2,4 +2,4 @@
 description = Detects silent post-quantum (PQC) downgrades in TLS and SSH by comparing the key exchange the client OFFERED with the one the server NEGOTIATED. Adds client_offered_pqc to ssl.log and ssh.log and raises QSOC::PQC_Downgrade / QSOC::SSH_PQC_Downgrade notices. Optional asset scoping for hybrid-by-default clients.
 tags = tls, ssh, post-quantum, pqc, ml-kem, downgrade, detection, soc
 script_dir = scripts
-version = 1.0.0
+version = 1.1.0

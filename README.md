@@ -38,7 +38,8 @@ Leave both empty to alert everywhere.
 
 ## Limits
 
-- Needs the cleartext ClientHello (TLS over TCP). QUIC/HTTP3 and Encrypted Client Hello are not covered yet.
+- QUIC / HTTP/3 (v1.1.0): decided from the ServerHello in the QUIC Initial packets, because a passive sensor never sees a QUIC handshake complete.
+- Encrypted Client Hello (ECH) is not covered.
 - Detects a downgrade that happened; it cannot tell a malicious downgrade from a misconfigured server.
 
 Authors: Zain Aldaas, Zahra Ibrahim (RIT Dubai, CSEC-490 QuantumSOC). Licence: BSD-3-Clause.
